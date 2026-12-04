@@ -5,6 +5,13 @@ codebase. It covers a three-level catalogue with per-variant stock, a full order
 lifecycle with courier hand-off, online payments, campaign landing pages and
 first-party visitor analytics.
 
+**Repository:** <https://github.com/sahonsrabon40-design/z-evo-commerce.git>
+
+```bash
+git clone https://github.com/sahonsrabon40-design/z-evo-commerce.git
+cd z-evo-commerce
+```
+
 <!-- measured: routes=592 controllers=105 models=70 views=477 migrations=163 -->
 
 | Snapshot | Measured value |
