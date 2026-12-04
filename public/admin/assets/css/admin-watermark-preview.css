@@ -1,0 +1,46 @@
+/* Watermark preview stage. Position values come from the JS renderer; this
+   file only supplies the box, the text look and the grid density. */
+
+.wm-stage {
+  width: 100%;
+  max-width: 520px;
+  background: #111;
+  touch-action: none;
+}
+
+.wm-sample {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+.wm-overlay {
+  color: #fff;
+  font-weight: 700;
+  line-height: 1.1;
+  letter-spacing: 0.02em;
+  text-shadow: 0 0 3px rgba(0, 0, 0, 0.55);
+  padding: 2px 4px;
+  cursor: move;
+  user-select: none;
+  white-space: nowrap;
+}
+
+.wm-overlay-image {
+  cursor: move;
+  user-select: none;
+  max-width: none;
+}
+
+.wm-position-grid .btn {
+  font-size: 0.6875rem;
+  padding: 0.35rem 0.2rem;
+  white-space: nowrap;
+}
+
+.wm-position-grid .btn.active {
+  font-weight: 700;
+  background-color: #696cff;
+  border-color: #696cff;
+  color: #fff;
+}

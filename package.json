@@ -1,0 +1,27 @@
+{
+  "name": "z-evo-commerce",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Z Evo-Commerce - Laravel 12 storefront, admin panel and API",
+  "directories": {
+    "test": "tests"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/azurebluezone/z-evo.git"
+  },
+  "keywords": [
+    "ecommerce",
+    "laravel",
+    "bangladesh"
+  ],
+  "author": "Z Evo-Commerce",
+  "license": "MIT",
+  "bugs": {
+    "url": "https://github.com/azurebluezone/z-evo/issues"
+  },
+  "homepage": "https://github.com/azurebluezone/z-evo#readme",
+  "devDependencies": {
+    "@playwright/test": "^1.58.2"
+  }
+}

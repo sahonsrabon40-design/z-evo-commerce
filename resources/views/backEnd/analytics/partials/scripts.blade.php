@@ -1,0 +1,1 @@
+<script src="{{ asset('admin/assets/js/admin-analytics-behaviour.js') }}"></script>

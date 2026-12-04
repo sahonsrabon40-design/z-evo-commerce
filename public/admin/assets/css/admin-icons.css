@@ -1,0 +1,85 @@
+/* ==========================================================================
+   Admin — icon contract notes + password visibility toggle
+   Loaded after iconify-icons.css / core.css / demo.css / admin-responsive.css.
+   ========================================================================== */
+
+/* --------------------------------------------------------------------------
+   1. Remix icon base class
+
+   admin/assets/vendor/fonts/iconify-icons.css is MASK based, not font based:
+
+       .ri            display:inline-block; width:1em; height:1em;
+                      background-color:currentColor;
+                      -webkit-mask-image:var(--svg); mask-image:var(--svg);
+       .ri-eye-line   --svg:url("data:image/svg+xml,...");
+
+   The name class only carries the artwork. Without the `.ri` base class the
+   element has no box and no mask, so it renders 0x0 — an invisible glyph
+   (the empty change-password eye button of 2026-10-24).
+
+   Every <i class="ri-..."> in resources/views now carries the base class
+   (324 tags across 94 files were swept on 2026-10-24). The temporary shim
+   `i[class*="ri-"]:not(.ri)` was removed in the same change, so this file no
+   longer patches markup — it only styles the controls below. New markup must
+   be `class="ri ri-<name>"`.
+   -------------------------------------------------------------------------- */
+
+/* --------------------------------------------------------------------------
+   2. Password visibility toggle (.toggle-password)
+
+   It lives inside an .input-group, so the default .btn padding (7.7px 22px)
+   made it 46px wide and left the 1em glyph floating in a wide border box. Pin
+   a 48x48 square that matches the 48px control height, centre the glyph, and
+   give the "password is visible" state a real colour so the control tells the
+   truth about what it is doing.
+   -------------------------------------------------------------------------- */
+.input-group .toggle-password {
+  width: 48px;
+  min-width: 48px;
+  padding: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.125rem; /* 18px glyph; the icon is 1em */
+  line-height: 1;
+  flex: 0 0 auto;
+}
+
+.input-group .toggle-password > i {
+  font-size: 1em;
+  line-height: 1;
+}
+
+.input-group .toggle-password:hover {
+  background: #f2f3f5;
+  color: #384551;
+}
+
+.input-group .toggle-password:focus-visible {
+  outline: 2px solid var(--bs-primary, #666cff);
+  outline-offset: -2px;
+}
+
+.input-group .toggle-password[aria-pressed="true"] {
+  background: #e7e7ff;
+  border-color: var(--bs-primary, #666cff);
+  color: var(--bs-primary, #666cff);
+}
+
+/* --------------------------------------------------------------------------
+   3. Legacy size utilities
+
+   The old font build shipped `.ri-3x` / `.ri-lg` as font-size helpers. The mask
+   build sizes with width/height, so those classes became no-ops and the
+   empty-state icons collapsed to 1em. Two call sites use them; map them here
+   rather than leaving a 16px icon where a 48px one is intended.
+   -------------------------------------------------------------------------- */
+i.ri-3x {
+  width: 3em;
+  height: 3em;
+}
+
+i.ri-lg {
+  width: 1.33em;
+  height: 1.33em;
+}

@@ -1,0 +1,119 @@
+/* split-source: th3.html | core-typography */
+/* split-source: th3.html | zombie-framework */
+
+    body {
+      font-family: 'Hind Siliguri', 'Inter', sans-serif;
+      background-color: #FFFFFF;
+      color: #0F172A;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+  
+
+
+    .zombie-container {
+      max-width: 1180px;
+      margin-left: auto;
+      margin-right: auto;
+      padding-left: 1rem;
+      padding-right: 1rem;
+    }
+    .zombie-card {
+      background: #FFFFFF;
+      border: 1px solid #E2E8F0;
+      border-radius: 1rem;
+      box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.02), 0 2px 4px -2px rgba(0, 0, 0, 0.02);
+      transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .zombie-card:hover {
+      box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.05), 0 8px 10px -6px rgba(0, 0, 0, 0.03);
+      border-color: #CBD5E1;
+    }
+    .zombie-btn-primary {
+      background-color: #DC2626;
+      color: #FFFFFF;
+      transition: all 0.2s ease-in-out;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      border-radius: 0.75rem;
+    }
+    .zombie-btn-primary:hover {
+      background-color: #B91C1C;
+      transform: translateY(-1px);
+      box-shadow: 0 10px 15px -3px rgba(220, 38, 38, 0.3);
+    }
+    .zombie-pulse {
+      animation: zombiePulseAnimation 2s infinite;
+    }
+    @keyframes zombiePulseAnimation {
+      0%, 100% {
+        box-shadow: 0 0 0 0 rgba(220, 38, 38, 0.4);
+      }
+      50% {
+        box-shadow: 0 0 0 12px rgba(220, 38, 38, 0);
+      }
+    }
+    .active-pack {
+      border-color: #DC2626 !important;
+      background-color: #FEF2F2 !important;
+      box-shadow: 0 0 0 1px #DC2626;
+    }
+    /* Seamless Checkout Blending Utility */
+    .zombie-seamless-checkout {
+      background: transparent !important;
+      border: none !important;
+      box-shadow: none !important;
+      padding: 2.5rem 0 !important;
+    }
+
+/* ---------------------------------------------------------------------------
+   Landing order form - the order section of this design's own HTML twin
+   (~/Videos/lp/th3.html). The shared .zlt-* form is restyled here, so every
+   design keeps its own palette while the form and its fields stay one.
+   --------------------------------------------------------------------------- */    body[data-landing-template="th3"] {
+      --zlt-red: #dc2626;
+      --zlt-red-dark: #b91c1c;
+      --zlt-green: #047857;
+      --zlt-radius: 1rem;
+    }
+
+    body[data-landing-template="th3"] .zlt-order {
+      background: #ffffff;
+      border-top-color: #e2e8f0;
+    }
+
+    body[data-landing-template="th3"] .zlt-eyebrow {
+      background: #ecfdf5;
+      color: #047857;
+    }
+
+    body[data-landing-template="th3"] .zlt-order-card {
+      border-radius: 1rem;
+      border-color: #e2e8f0;
+      box-shadow: 0 20px 45px -25px rgba(15, 23, 42, 0.35);
+    }
+
+    body[data-landing-template="th3"] .zlt-step-number {
+      background: #047857;
+    }
+
+    body[data-landing-template="th3"] .zlt-option {
+      border-radius: 0.75rem;
+    }
+
+    body[data-landing-template="th3"] .zlt-option.is-active {
+      border-color: #dc2626;
+      background: #fef2f2;
+    }
+
+    body[data-landing-template="th3"] .zlt-submit {
+      background: #dc2626;
+      border-radius: 0.75rem;
+      box-shadow: 0 10px 25px -12px rgba(220, 38, 38, 0.55);
+    }
+
+    body[data-landing-template="th3"] .zlt-submit:hover {
+      background: #b91c1c;
+    }

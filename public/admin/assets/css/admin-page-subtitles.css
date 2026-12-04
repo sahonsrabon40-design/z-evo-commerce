@@ -1,0 +1,11 @@
+/*
+ * Admin page subtitles.
+ *
+ * Loaded by the shared admin layout, so one rule covers every admin page.
+ * A subtitle is the muted paragraph directly under the page heading (h4).
+ * Empty-state, chart-label and modal paragraphs reuse the same utility
+ * classes but do not sit next to an h4, so they stay visible.
+ */
+h4 + p.text-muted.mb-0 {
+    display: none;
+}

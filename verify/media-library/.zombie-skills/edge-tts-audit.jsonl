@@ -1,0 +1,2 @@
+{"ts":"2026-12-02T16:32:03.144Z","event":"server_start","bin":"/home/sahon/.local/bin/edge-tts","outDir":"/tmp/opencode/edge-tts","node":"v24.22.2"}
+{"ts":"2026-12-02T16:32:03.185Z","event":"initialize","client":{"name":"opencode","version":"2.4.3"}}

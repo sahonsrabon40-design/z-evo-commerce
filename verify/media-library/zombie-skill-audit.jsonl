@@ -1,0 +1,2 @@
+{"ts":"2026-12-02T16:32:03.582Z","event":"server_start","mode":"stdio","db":"/home/sahon/zombie-skills/.zombie-skills/repo/skills.db","dbOk":true,"skills":256}
+{"ts":"2026-12-02T16:32:03.801Z","event":"initialize","client":{"name":"opencode","version":"2.4.3"},"db":"/home/sahon/zombie-skills/.zombie-skills/repo/skills.db","skills":256,"dbOk":true}

@@ -1,0 +1,73 @@
+/* split-source: th9.html | typography */
+/* split-source: th9.html | custom-decorations */
+
+    body {
+      font-family: 'Anek Bangla', 'Hind Siliguri', sans-serif;
+      -webkit-font-smoothing: antialiased;
+      background-color: #faf7f8;
+      color: #1e293b;
+    }
+    .zombie-pulse-btn {
+      animation: zombiePulse 2s infinite cubic-bezier(0.4, 0, 0.6, 1);
+    }
+    @keyframes zombiePulse {
+      0%, 100% {
+        box-shadow: 0 0 0 0 rgba(225, 29, 72, 0.6);
+      }
+      50% {
+        box-shadow: 0 0 0 14px rgba(225, 29, 72, 0);
+      }
+    }
+  
+
+
+    .zombie-ribbon {
+      background: linear-gradient(135deg, #e11d48, #be123c);
+    }
+    .zombie-badge-glow {
+      box-shadow: 0 4px 15px rgba(225, 29, 72, 0.15);
+    }
+    .zombie-card-active {
+      border-color: #e11d48 !important;
+      background-color: #fff1f2 !important;
+    }
+
+/* ---------------------------------------------------------------------------
+   Landing order form - the order section of this design's own HTML twin
+   (~/Videos/lp/th9.html). The shared .zlt-* form is restyled here, so every
+   design keeps its own palette while the form and its fields stay one.
+   --------------------------------------------------------------------------- */    body[data-landing-template="th9"] {
+      --zlt-red: #e11d48;
+      --zlt-red-dark: #be123c;
+      --zlt-radius: 1.5rem;
+    }
+
+    body[data-landing-template="th9"] .zlt-order {
+      background: #faf7f8;
+      border-top-color: #fecdd3;
+    }
+
+    body[data-landing-template="th9"] .zlt-order-card {
+      border-radius: 1.5rem;
+      border-color: #fecdd3;
+      box-shadow: 0 24px 60px -30px rgba(225, 29, 72, 0.28);
+    }
+
+    body[data-landing-template="th9"] .zlt-step-number {
+      background: #e11d48;
+    }
+
+    body[data-landing-template="th9"] .zlt-option {
+      border-radius: 1rem;
+    }
+
+    body[data-landing-template="th9"] .zlt-option.is-active {
+      border-color: #e11d48;
+      background: #fff1f2;
+    }
+
+    body[data-landing-template="th9"] .zlt-submit {
+      background: linear-gradient(to right, #e11d48, #be123c);
+      border-radius: 0.75rem;
+      box-shadow: 0 14px 28px -16px rgba(225, 29, 72, 0.7);
+    }

@@ -1,0 +1,124 @@
+# ==========================================================================
+# .gitignore — z-evo-commerce
+# ==========================================================================
+# Rewritten 2026-10-19. The previous file was a 516-line copy-paste blob whose
+# root-level patterns (/cache, /temp, /uploads, /storage, a 70-line /tests family)
+# mostly matched nothing in a Laravel 10 tree, while the one directory that must
+# never be committed — /work, 1.2GB of throwaway session material — was missing
+# entirely. Every rule the old file actually enforced is kept below, grouped and
+# with its reason. Old copy: work/Narayana Takbeer/gitignore.old
+# --------------------------------------------------------------------------
+
+
+# ---------- secrets ----------
+# Never commit, and never "force add" around this.
+.env
+.env.*
+!.env.example
+
+
+# ---------- dependencies (composer install / npm install rebuild these) ----------
+/vendor
+/node_modules
+/tests/e2e/node_modules
+/public/hot
+
+
+# ---------- framework runtime ----------
+/bootstrap/cache/*.php
+/storage/*.key
+/storage/framework/cache/*
+/storage/framework/sessions/*
+/storage/framework/views/*
+/storage/logs/*
+/storage/debugbar/*
+*.log
+.phpunit.result.cache
+
+
+# ---------- user uploads ----------
+# Product photos, banners, campaign art and customer-uploaded documents belong
+# on the server, not in git: the repo stays ~20MB instead of ~200MB, and no
+# uploaded file ends up in public history. A clone needs its own
+# public/uploads, so the directory itself survives through the exception.
+/public/uploads/*
+!/public/uploads/.gitkeep
+
+
+# ---------- machine-local / agent tooling ----------
+/work/
+# Agent state appears at any depth: tooling has created nested workspaces such
+# as public/img/.zombiecoder and public/assets/.../banner/.zombiecoder, which a
+# root-anchored rule never matched. Keep this unanchored so every copy is
+# ignored, then `git status` cannot pick a nested state directory up again.
+.zombiecoder/
+.opencode/
+/.mcp.json
+/.vscode/
+/.idea/
+
+
+# ---------- files that are simply junk ----------
+# Nested duplicate of public/uploads (52 files, 16MB) left behind by a bad copy.
+# Nothing in the code, the views or the database points at a /public/... URL,
+# so it is ignored rather than deleted — removal is a separate decision.
+/public/public/
+# 2.9MB archive of the admin theme, already unpacked beside it
+/public/admin/assets.zip
+# Downloadable APK in the webroot; no view and no database row mentions it
+/public/adorazstyle.apk
+# Playwright output and a stray npm cache directory
+/tests/e2e/test-results/
+/tests/e2e/%CD%/
+
+
+# ---------- backups / editor leftovers ----------
+*.bak
+*.orig
+*.swp
+*.swo
+*~
+.DS_Store
+Thumbs.db
+
+# Local database safety copies. These can hold customer rows and are not
+# source, so they stay on the machine that made them.
+/backups/
+/database/seeders/.db-backup-*.sql.gz
+
+# One-off export scratch (LibreOffice/CSV probes) and generated table counts.
+/docs/.tmp-*/
+/verify/.table_counts.json
+
+# Another agent toolkit's scratch screenshots (2.6MB), not tests
+/tests/e2e/work/
+
+# Local responsive QA harness (iframe viewport tests), never shipped
+/public/__qa/
+
+# ---------- session backups / machine-local symlinks ----------
+# Ad-hoc zip archive of the whole tree (60MB), a manual backup — not source.
+/new evo.zip
+# The `php artisan storage:link` symlink. It points at an ABSOLUTE local path,
+# so committing it would break every clone (dangling link). Each install makes
+# its own with `php artisan storage:link`. The tracked public/storage/.gitignore
+# was removed along with the directory it lived in.
+/public/storage
+
+
+# ---------- generated output that must never ship ----------
+# Python bytecode from the asset and report scripts under tools/.
+__pycache__/
+*.pyc
+*.pyo
+
+# Verification output: suite logs, screenshots, staging path lists, temp files.
+# The release gate writes here, so the directory churns on every run.
+/tools/verify/.artifacts/
+
+# Rendered owner briefs and OpenCode session transcripts. A session dump holds
+# whole agent conversations, so it must never sit in a public web root or in
+# git; the briefs and audio are build output, not source. They now live under
+# storage/app/reports, which is outside the web root and ignored here.
+/public/reports/
+/storage/app/reports/
